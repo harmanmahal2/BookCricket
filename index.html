@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Cricket - Setup</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="setup">
+    <header class="app-header">
+      <a class="brand-lockup" href="index.html" aria-label="Book Cricket setup">
+        <img src="assets/book-cricket-mark.svg" alt="" class="brand-mark" />
+        <span>Book Cricket</span>
+      </a>
+      <nav class="step-nav" aria-label="Match steps">
+        <span class="step-link active">Setup</span>
+        <span class="step-link">Toss</span>
+        <span class="step-link">Match</span>
+        <span class="step-link">Result</span>
+      </nav>
+    </header>
+
+    <main class="setup-screen">
+      <section class="setup-visual" aria-label="Book cricket stadium">
+        <div class="stadium">
+          <div class="crowd-row row-one"></div>
+          <div class="crowd-row row-two"></div>
+          <div class="stadium-field">
+            <div class="pitch-card">
+              <div class="book-hero">
+                <div class="book-cover left-cover"></div>
+                <div class="book-spine"></div>
+                <div class="book-cover right-cover">
+                  <span>1</span>
+                  <span>2</span>
+                  <span>4</span>
+                  <span>6</span>
+                </div>
+              </div>
+              <div class="bat-hero"></div>
+              <div class="ball-hero"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="setup-card" aria-labelledby="setupTitle">
+        <p class="eyebrow">New match</p>
+        <h1 id="setupTitle">Set your book, toss, and innings</h1>
+
+        <form id="setupForm" class="setup-form">
+          <div class="form-block">
+            <span class="field-label">Mode</span>
+            <div class="choice-grid two" role="radiogroup" aria-label="Game mode">
+              <button class="choice-button active" type="button" data-mode-choice="ai" aria-pressed="true">
+                <strong>vs AI</strong>
+                <span>BookBot XI</span>
+              </button>
+              <button class="choice-button" type="button" data-mode-choice="local" aria-pressed="false">
+                <strong>2 players</strong>
+                <span>Local rivalry</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="name-grid">
+            <label>
+              <span id="playerOneLabel">Your name</span>
+              <input id="playerOneName" maxlength="16" autocomplete="off" value="You" />
+            </label>
+            <label>
+              <span id="playerTwoLabel">AI name</span>
+              <input id="playerTwoName" maxlength="16" autocomplete="off" value="BookBot" />
+            </label>
+          </div>
+
+          <div class="form-block">
+            <span class="field-label">Overs</span>
+            <div class="choice-grid four" role="radiogroup" aria-label="Overs per innings">
+              <button class="number-button active" type="button" data-overs-choice="1" aria-pressed="true">1</button>
+              <button class="number-button" type="button" data-overs-choice="2" aria-pressed="false">2</button>
+              <button class="number-button" type="button" data-overs-choice="5" aria-pressed="false">5</button>
+              <button class="number-button" type="button" data-overs-choice="10" aria-pressed="false">10</button>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <span class="field-label">Wickets</span>
+            <div class="choice-grid four" role="radiogroup" aria-label="Wickets per innings">
+              <button class="number-button" type="button" data-wickets-choice="1" aria-pressed="false">1</button>
+              <button class="number-button active" type="button" data-wickets-choice="3" aria-pressed="true">3</button>
+              <button class="number-button" type="button" data-wickets-choice="5" aria-pressed="false">5</button>
+              <button class="number-button" type="button" data-wickets-choice="10" aria-pressed="false">10</button>
+            </div>
+          </div>
+
+          <div class="rules-strip" aria-label="Book cricket rules">
+            <div><strong>0</strong><span>Out</span></div>
+            <div><strong>5</strong><span>Catch out</span></div>
+            <div><strong>1-4, 6</strong><span>Runs</span></div>
+            <div><strong>7-9</strong><span>Dot</span></div>
+          </div>
+
+          <div class="setup-actions">
+            <button class="primary-action" type="submit">
+              Start Toss
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 5l7 7-7 7v-4H4v-6h9V5Z" />
+              </svg>
+            </button>
+            <button class="secondary-action hidden" id="continueMatch" type="button">Continue Match</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

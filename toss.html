@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Cricket - Toss</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="toss">
+    <header class="app-header">
+      <a class="brand-lockup" href="index.html" aria-label="Book Cricket setup">
+        <img src="assets/book-cricket-mark.svg" alt="" class="brand-mark" />
+        <span>Book Cricket</span>
+      </a>
+      <nav class="step-nav" aria-label="Match steps">
+        <span class="step-link done">Setup</span>
+        <span class="step-link active">Toss</span>
+        <span class="step-link">Match</span>
+        <span class="step-link">Result</span>
+      </nav>
+    </header>
+
+    <main class="toss-screen">
+      <section class="toss-stage" aria-labelledby="tossTitle">
+        <p class="eyebrow">The call</p>
+        <h1 id="tossTitle">Call even or odd</h1>
+        <p class="screen-note" id="tossSubtitle">The book opens to a page. The last digit decides the toss.</p>
+
+        <div class="toss-book" id="tossBook" aria-live="polite">
+          <div class="toss-page left">
+            <span id="callerName">Player 1</span>
+            <strong id="tossCall">?</strong>
+          </div>
+          <div class="toss-spine"></div>
+          <div class="toss-page right">
+            <span id="tossPageLabel">Book page</span>
+            <strong id="tossResult">?</strong>
+            <small id="tossParity">Last digit decides</small>
+          </div>
+        </div>
+
+        <div class="toss-options" id="tossOptions">
+          <button class="toss-choice" type="button" data-toss-pick="even">
+            <span>Even</span>
+            <small>0, 2, 4, 6, 8</small>
+          </button>
+          <button class="toss-choice" type="button" data-toss-pick="odd">
+            <span>Odd</span>
+            <small>1, 3, 5, 7, 9</small>
+          </button>
+        </div>
+
+        <div class="decision-panel hidden" id="decisionPanel">
+          <p id="decisionTitle">Choose bat or field</p>
+          <div class="decision-actions">
+            <button class="primary-action" type="button" data-decision="bat">Bat First</button>
+            <button class="secondary-action" type="button" data-decision="field">Field First</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="match-summary">
+        <div class="summary-row">
+          <span>Match</span>
+          <strong id="summaryMode">vs AI</strong>
+        </div>
+        <div class="summary-row">
+          <span>Teams</span>
+          <strong id="summaryTeams">You v BookBot</strong>
+        </div>
+        <div class="summary-row">
+          <span>Overs</span>
+          <strong id="summaryOvers">1</strong>
+        </div>
+        <div class="summary-row">
+          <span>Wickets</span>
+          <strong id="summaryWickets">3</strong>
+        </div>
+        <a class="text-link" href="index.html">Change setup</a>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Cricket - Result</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="result">
+    <header class="app-header">
+      <a class="brand-lockup" href="index.html" aria-label="Book Cricket setup">
+        <img src="assets/book-cricket-mark.svg" alt="" class="brand-mark" />
+        <span>Book Cricket</span>
+      </a>
+      <nav class="step-nav" aria-label="Match steps">
+        <span class="step-link done">Setup</span>
+        <span class="step-link done">Toss</span>
+        <span class="step-link done">Match</span>
+        <span class="step-link active">Result</span>
+      </nav>
+    </header>
+
+    <main class="result-screen">
+      <section class="result-hero">
+        <div class="trophy-mark">
+          <span></span>
+          <strong>BC</strong>
+        </div>
+        <p class="eyebrow">Final result</p>
+        <h1 id="resultTitle">Match complete</h1>
+        <p id="resultDetail" class="screen-note">Scores are loading.</p>
+        <div class="result-actions">
+          <button class="primary-action" type="button" id="rematchButton">Rematch</button>
+          <button class="secondary-action" type="button" id="newMatchButton">New Setup</button>
+        </div>
+      </section>
+
+      <section class="result-scorecards" aria-label="Final scorecards">
+        <div class="result-card" id="resultCard0">
+          <span id="resultName0">Player 1</span>
+          <strong id="resultScore0">0/0</strong>
+          <small id="resultMeta0">0.0 overs</small>
+        </div>
+        <div class="result-card" id="resultCard1">
+          <span id="resultName1">Player 2</span>
+          <strong id="resultScore1">0/0</strong>
+          <small id="resultMeta1">0.0 overs</small>
+        </div>
+      </section>
+
+      <section class="result-log">
+        <div class="section-title">
+          <span>Scorebook</span>
+          <strong>Full match log</strong>
+        </div>
+        <ol class="event-list" id="resultEventList"></ol>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

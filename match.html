@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Cricket - Match</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="match">
+    <header class="app-header match-header">
+      <a class="brand-lockup" href="index.html" aria-label="Book Cricket setup">
+        <img src="assets/book-cricket-mark.svg" alt="" class="brand-mark" />
+        <span>Book Cricket</span>
+      </a>
+      <nav class="step-nav" aria-label="Match steps">
+        <span class="step-link done">Setup</span>
+        <span class="step-link done">Toss</span>
+        <span class="step-link active">Match</span>
+        <span class="step-link">Result</span>
+      </nav>
+    </header>
+
+    <main class="match-screen">
+      <section class="live-ground" aria-labelledby="liveTitle">
+        <div class="match-topline">
+          <div>
+            <p class="eyebrow" id="matchPhase">First innings</p>
+            <h1 id="liveTitle">Open the book</h1>
+          </div>
+          <div class="target-chip" id="targetChip">Target --</div>
+        </div>
+
+        <div class="scoreboard" aria-label="Scoreboard">
+          <div class="score-card" id="scoreCard0">
+            <span id="scoreName0">Player 1</span>
+            <strong id="scoreValue0">0/0</strong>
+            <small id="scoreMeta0">0.0 overs</small>
+          </div>
+          <div class="score-card" id="scoreCard1">
+            <span id="scoreName1">Player 2</span>
+            <strong id="scoreValue1">0/0</strong>
+            <small id="scoreMeta1">0.0 overs</small>
+          </div>
+        </div>
+
+        <div class="ground-scene" id="groundScene">
+          <div class="boundary-ring"></div>
+          <div class="field-sheen"></div>
+          <div class="pitch-strip"></div>
+          <div class="wicket-set wicket-top"><span></span><span></span><span></span></div>
+          <div class="wicket-set wicket-bottom"><span></span><span></span><span></span></div>
+
+          <div class="outcome-anim idle" id="outcomeAnim" aria-live="polite">
+            <div class="highlight-book" aria-hidden="true">
+              <span class="book-shadow"></span>
+              <span class="book-cover"></span>
+              <span class="book-page left-page"></span>
+              <span class="book-page right-page"></span>
+              <span class="book-flip-page"></span>
+              <strong id="animatedPageNumber">--</strong>
+            </div>
+            <div class="highlight-cricket" aria-hidden="true">
+              <span class="crease-line crease-top"></span>
+              <span class="crease-line crease-bottom"></span>
+              <span class="player-shape bowler-shape"></span>
+              <span class="player-shape batter-shape"></span>
+              <span class="player-shape catcher-shape"></span>
+              <span class="highlight-bat"></span>
+              <span class="highlight-pad"></span>
+              <span class="highlight-ball"></span>
+              <span class="impact-flash"></span>
+              <span class="highlight-boundary"></span>
+              <span class="flying-bail bail-one"></span>
+              <span class="flying-bail bail-two"></span>
+            </div>
+            <div class="event-copy">
+              <span id="eventPage">Page --</span>
+              <strong id="eventTitle">Ready</strong>
+              <small id="eventDetail">The last digit decides the ball.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="match-controls">
+          <button class="primary-action" type="button" id="flipButton">
+            Open Book
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4h7c2.2 0 4 1.8 4 4v12H9a4 4 0 0 1-4-4V4Zm2 2v10a2 2 0 0 0 2 2h5V8a2 2 0 0 0-2-2H7Zm12 1h2v13h-2V7Z" />
+            </svg>
+          </button>
+          <button class="secondary-action hidden" type="button" id="startChaseButton">Start Chase</button>
+          <button class="secondary-action hidden" type="button" id="pauseAiButton">Pause AI</button>
+          <button class="secondary-action hidden" type="button" id="simulateAiButton">Sim Bot Innings</button>
+          <button class="secondary-action hidden" type="button" id="replayButton">Replay Ball</button>
+          <a class="quiet-action" href="index.html">New Match</a>
+        </div>
+      </section>
+
+      <aside class="match-console">
+        <section class="console-section">
+          <div class="section-title">
+            <span>Batting</span>
+            <strong id="battingName">--</strong>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span>Score</span>
+              <strong id="activeScore">0/0</strong>
+            </div>
+            <div>
+              <span>Overs</span>
+              <strong id="activeOvers">0.0</strong>
+            </div>
+            <div>
+              <span>Need</span>
+              <strong id="activeNeed">--</strong>
+            </div>
+            <div>
+              <span>Left</span>
+              <strong id="activeLeft">--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="console-section rules-panel">
+          <div class="section-title">
+            <span>Book Rules</span>
+            <strong>Last digit</strong>
+          </div>
+          <div class="mini-rules">
+            <span class="rule-card rule-out"><strong>0</strong><em>Out</em></span>
+            <span class="rule-card rule-catch"><strong>5</strong><em>Catch out</em></span>
+            <span class="rule-card rule-runs"><strong>1-4, 6</strong><em>Runs</em></span>
+            <span class="rule-card rule-dot"><strong>7-9</strong><em>Dot ball</em></span>
+          </div>
+        </section>
+
+        <section class="console-section">
+          <div class="section-title">
+            <span>Over</span>
+            <strong id="overLabel">0.0 / 1.0</strong>
+          </div>
+          <div class="over-track" id="overTrack" aria-label="Current over balls"></div>
+        </section>
+
+        <section class="console-section">
+          <div class="section-title">
+            <span>Scorebook</span>
+            <strong>Latest</strong>
+          </div>
+          <ol class="event-list" id="eventList"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
